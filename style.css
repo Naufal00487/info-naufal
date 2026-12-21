@@ -112,7 +112,7 @@ main{position:relative;z-index:1;padding:var(--bw) 0}
  .news a{padding-right:64px}.news a::after{width:42px;height:42px}
  .loop span{font-size:22px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loop div{animation:none}.menu{transition:none}.nc *,.ec *{transition-duration:0s!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html:not(.mo) .loop div{animation:none}html:not(.mo) .menu{transition:none}html:not(.mo) .nc *,html:not(.mo) .ec *{transition-duration:0s!important}}
 html{scroll-behavior:auto}
 @keyframes pop{0%{scale:.94;rotate:-.8deg}60%{scale:1.025;rotate:.4deg}100%{scale:1;rotate:0deg}}
 @keyframes bpop{0%{scale:1}45%{scale:1.1}100%{scale:1}}
@@ -385,15 +385,19 @@ html[lang^="zh"] .cut h2{font-size:clamp(60px,14vw,150px)}
 .menu .lang button{font-size:14px;padding:9px 14px}
 .menu .lang button[lang]{font-size:14px}
 @media (max-width:900px){.lang:not(.lm){left:18px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}}
-@media (prefers-reduced-motion:reduce){.lbox,.lbox img,.lbclose,.gz::after,.cf,.cf .gz{transition:none}.js .cf{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html:not(.mo) .lbox,html:not(.mo) .lbox img,html:not(.mo) .lbclose,html:not(.mo) .gz::after,html:not(.mo) .cf,html:not(.mo) .cf .gz{transition:none}html.js:not(.mo) .cf{opacity:1;transform:none}}
 
+/* ===== FIX LAPTOP / VIEWPORT LEBIH KECIL ===== */
+/* 1) Hero desktop: catch & kartu nama sekarang jadi satu kolom (grid), jadi tidak bisa saling tabrak
+      walaupun tinggi layar pendek. Hero otomatis memanjang kalau isinya butuh ruang lebih. */
 @media (min-width:769px){
  .hero{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;height:auto;min-height:max(620px,calc(100svh - 2*var(--bw) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));padding:min(8.27vw,159px) 0 min(5.05vw,69px)}
  .hero>.catch,.hero>.lg{position:relative;right:auto;top:auto;bottom:auto;grid-column:2;justify-self:end}
  .hero>.catch{grid-row:1;margin-right:min(6.44vw,88px)}
  .hero>.lg{grid-row:3;margin:24px 4.25vw 0 0}
 }
-
+/* 2) Roadmap: dulu pakai breakpoint lebar window (900px), padahal yang penting lebar kotaknya.
+      Sekarang JS menambah class .stack kalau kotaknya < 1100px, jadi tampil sebagai daftar vertikal. */
 .rm.stack .rmt{min-width:0;height:auto}
 .rm.stack .rmt::before,.rm.stack .rml{display:none}
 .rm.stack .rms{position:relative;padding-left:40px}
