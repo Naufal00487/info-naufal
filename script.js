@@ -1,3 +1,5 @@
+/* animasi default NYALA (tidak mengikuti prefers-reduced-motion, sama seperti situs referensi). Matikan lewat ?motion=off, nyalakan lagi lewat ?motion=on */
+(function(){var d=document.documentElement,q=location.search,off=false;try{if(/[?&]motion=off/.test(q))localStorage.setItem("motion","off");else if(/[?&]motion=on/.test(q))localStorage.removeItem("motion");off=localStorage.getItem("motion")==="off"}catch(e){off=/[?&]motion=off/.test(q)}if(!off)d.classList.add("mo","js")})();
 var $=function(s){return document.querySelector(s)},B=document.body,still=!document.documentElement.classList.contains("mo")&&matchMedia("(prefers-reduced-motion:reduce)").matches,mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 var IM={p1:"images/project-fundamental.webp",p2:"images/project-forex.webp",p3:"images/project-pump.webp"};
 var P=[
