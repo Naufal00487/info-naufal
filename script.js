@@ -100,12 +100,17 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){if(armed){armed=fal
 $("#fn").onclick=losscut;
 
 /* roadmap: garis chart digambar dari posisi tiap candle */
-var rmt=$("#rmt");
+var rmt=$("#rmt"),rmv=$(".rmv"),rmr=$("#roadmap");
 function rmDraw(){
   var L=[].slice.call(rmt.querySelectorAll(".nd")),p=$("#rmp"),a=$("#rma");
-  var stk=matchMedia("(max-width:900px)").matches||$(".rmv").clientWidth<1100;
-  $("#roadmap").classList.toggle("stack",stk);
-  if(stk){p.setAttribute("d","");a.setAttribute("d","");return}
+  /* chart diskalakan mengikuti lebar kotak (desain 900px). Vertikal hanya di layar kecil (HP/tablet) */
+  var W=rmv.clientWidth,DW=900,stk=matchMedia("(max-width:900px)").matches||W<640;
+  rmr.classList.toggle("stack",stk);
+  if(stk){rmt.style.cssText="";rmv.style.height="";p.setAttribute("d","");a.setAttribute("d","");return}
+  var s=Math.min(1,W/DW),cs=getComputedStyle(rmv),ph=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  rmt.style.setProperty("--cw",Math.round(Math.max(165,Math.min(200,.17*Math.max(W,DW))))+"px");
+  rmt.style.width=s<1?DW+"px":"100%";rmt.style.transformOrigin="0 0";rmt.style.transform=s<1?"scale("+s+")":"none";
+  rmv.style.height=s<1?Math.ceil(640*s+ph)+"px":"";
   var q=L.map(function(n){return[n.offsetLeft,n.offsetTop]}),d="M"+q.map(function(z){return z[0]+" "+z[1]}).join(" L");
   p.setAttribute("d",d);a.setAttribute("d",d+" L"+q[q.length-1][0]+" 420 L"+q[0][0]+" 390 Z");
   if(document.documentElement.classList.contains("js")){var n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=$("#roadmap").classList.contains("ani")?0:n}
