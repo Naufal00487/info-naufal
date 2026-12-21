@@ -1,4 +1,4 @@
-var $=function(s){return document.querySelector(s)},B=document.body,still=matchMedia("(prefers-reduced-motion:reduce)").matches,mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+var $=function(s){return document.querySelector(s)},B=document.body,still=!document.documentElement.classList.contains("mo")&&matchMedia("(prefers-reduced-motion:reduce)").matches,mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 var IM={p1:"images/project-fundamental.webp",p2:"images/project-forex.webp",p3:"images/project-pump.webp"};
 var P=[
  {i:"📈",th:"images/thumb-forex.webp",t:"Engulfing Alert Forex",n:"Engulfing Alert Forex",d:"Bot Telegram berbasis Rust yang memantau 15 pasangan mata uang forex pada timeframe 4H. Mengombinasikan deteksi pola Engulfing, Support & Resistance (SNR), serta analisis kondisi pasar untuk menghasilkan notifikasi peluang entry beserta jenis order dan harga masuk.",s:'Rust · Repository di {gh}.',u:"https://github.com/Naufal00487/EngulfingAlertForex",img:IM.p2},
