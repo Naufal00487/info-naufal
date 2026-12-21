@@ -386,3 +386,20 @@ html[lang^="zh"] .cut h2{font-size:clamp(60px,14vw,150px)}
 .menu .lang button[lang]{font-size:14px}
 @media (max-width:900px){.lang:not(.lm){left:18px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}}
 @media (prefers-reduced-motion:reduce){.lbox,.lbox img,.lbclose,.gz::after,.cf,.cf .gz{transition:none}.js .cf{opacity:1;transform:none}}
+
+@media (min-width:769px){
+ .hero{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;height:auto;min-height:max(620px,calc(100svh - 2*var(--bw) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));padding:min(8.27vw,159px) 0 min(5.05vw,69px)}
+ .hero>.catch,.hero>.lg{position:relative;right:auto;top:auto;bottom:auto;grid-column:2;justify-self:end}
+ .hero>.catch{grid-row:1;margin-right:min(6.44vw,88px)}
+ .hero>.lg{grid-row:3;margin:24px 4.25vw 0 0}
+}
+
+.rm.stack .rmt{min-width:0;height:auto}
+.rm.stack .rmt::before,.rm.stack .rml{display:none}
+.rm.stack .rms{position:relative;padding-left:40px}
+.rm.stack .rms::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:3px;border-radius:2px;background:linear-gradient(#4fdfdf,var(--pri))}
+.rm.stack .nd{position:relative;left:auto;top:auto;width:auto;height:auto;margin-bottom:20px}
+.rm.stack .nd .rcn{left:-29px;top:18px;width:16px;height:34px}
+.rm.stack .rld{display:none}
+.rm.stack .rc{position:relative;left:auto;bottom:auto!important;top:auto!important;width:auto;transform:none}
+.rm.stack .rc:hover{transform:none}
