@@ -101,12 +101,14 @@ $("#fn").onclick=losscut;
 var rmt=$("#rmt");
 function rmDraw(){
   var L=[].slice.call(rmt.querySelectorAll(".nd")),p=$("#rmp"),a=$("#rma");
-  if(matchMedia("(max-width:900px)").matches){p.setAttribute("d","");a.setAttribute("d","");return}
+  var stk=matchMedia("(max-width:900px)").matches||$(".rmv").clientWidth<1100;
+  $("#roadmap").classList.toggle("stack",stk);
+  if(stk){p.setAttribute("d","");a.setAttribute("d","");return}
   var q=L.map(function(n){return[n.offsetLeft,n.offsetTop]}),d="M"+q.map(function(z){return z[0]+" "+z[1]}).join(" L");
   p.setAttribute("d",d);a.setAttribute("d",d+" L"+q[q.length-1][0]+" 420 L"+q[0][0]+" 390 Z");
   if(document.documentElement.classList.contains("js")){var n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=$("#roadmap").classList.contains("ani")?0:n}
 }
-rmDraw();addEventListener("resize",rmDraw);
+rmDraw();addEventListener("resize",rmDraw);addEventListener("load",rmDraw);
 /* lightbox galeri: zoom dari thumbnail, fade latar */
 var lb=$("#lb"),lbi=$("#lbi"),lbf=null,lbt;
 function lbFrom(b){var im=b.querySelector("img"),t=im.getBoundingClientRect(),f=lbi.getBoundingClientRect();
