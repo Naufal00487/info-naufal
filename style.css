@@ -297,7 +297,7 @@ body[data-now="news"] .f1,body[data-now="about"] .f2,body[data-now="projects"] .
 .rld{position:absolute;left:0;width:0;border-left:2px dashed var(--pri-l)}
 .nd.t .rld{bottom:19px;height:calc(var(--d) - 19px)}
 .nd.b .rld{top:19px;height:calc(var(--d) - 19px)}
-.rc{position:absolute;left:50%;width:190px;transform:translateX(-50%);background:#fff;border:2px solid var(--pri);border-radius:14px;padding:10px 12px;box-shadow:4px 4px 0 var(--pri-l);z-index:3}
+.rc{position:absolute;left:50%;width:var(--cw,190px);transform:translateX(-50%);background:#fff;border:2px solid var(--pri);border-radius:14px;padding:10px 12px;box-shadow:4px 4px 0 var(--pri-l);z-index:3}
 .nd.t .rc{bottom:var(--d)}.nd.b .rc{top:var(--d)}
 .rd{display:inline-block;background:var(--pri);color:#fff;font:13px/1.5 var(--f1);padding:0 10px;border-radius:99px;letter-spacing:.04em}
 .rc b{display:block;margin:6px 0 2px;font:800 14px/1.35 var(--fb);color:var(--pri)}
@@ -407,3 +407,7 @@ html[lang^="zh"] .cut h2{font-size:clamp(60px,14vw,150px)}
 .rm.stack .rld{display:none}
 .rm.stack .rc{position:relative;left:auto;bottom:auto!important;top:auto!important;width:auto;transform:none}
 .rm.stack .rc:hover{transform:none}
+
+/* ===== ROADMAP RESPONSIF: chart diskalakan oleh JS (rmDraw), bukan scroll samping ===== */
+.rm:not(.stack) .rmt{min-width:0}
+.rm:not(.stack) .rmv{overflow:visible;padding-top:56px}
